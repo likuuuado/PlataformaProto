@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://rk2tyf1sgbth"]
+
+[ext_resource type="Texture2D" uid="uid://bfrvn06f0mg0a" path="res://icon.svg" id="1_e4gw3"]
+[ext_resource type="Script" uid="uid://dekony0w517qd" path="res://recarga.gd" id="1_hgv22"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hgv22"]
+radius = 80.97
+
+[node name="Recarga" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.165833, 1, 0.09, 1)
+texture = ExtResource("1_e4gw3")
+
+[node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("1_hgv22")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(1, -1)
+shape = SubResource("CircleShape2D_hgv22")
+
+[connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]

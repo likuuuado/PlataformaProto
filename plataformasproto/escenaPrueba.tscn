@@ -1,0 +1,242 @@
+[gd_scene load_steps=7 format=3 uid="uid://bwernkayfjpcu"]
+
+[ext_resource type="PackedScene" uid="uid://dekq7y806jqtx" path="res://pj.tscn" id="1_180hh"]
+[ext_resource type="Texture2D" uid="uid://bfrvn06f0mg0a" path="res://icon.svg" id="2_phsw4"]
+[ext_resource type="Script" uid="uid://du7by8nceh4wb" path="res://limite.gd" id="3_phsw4"]
+[ext_resource type="PackedScene" uid="uid://rk2tyf1sgbth" path="res://recarga.tscn" id="4_lscxv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(1171, 119)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lscxv"]
+size = Vector2(11577, 35)
+
+[node name="Escena" type="Node2D"]
+
+[node name="PJ" parent="." instance=ExtResource("1_180hh")]
+position = Vector2(536, 238)
+scale = Vector2(0.4, 0.4)
+hasEnergy = false
+
+[node name="Camera2D" type="Camera2D" parent="PJ"]
+
+[node name="Piso" type="Node2D" parent="."]
+position = Vector2(-11, 585)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Recarga" parent="." instance=ExtResource("4_lscxv")]
+position = Vector2(1460, 384)
+scale = Vector2(0.3, 0.3)
+
+[node name="Limite" type="Node2D" parent="."]
+modulate = Color(1, 0.03, 0.03, 1)
+position = Vector2(-22, 1170)
+
+[node name="Sprite2D" type="Sprite2D" parent="Limite"]
+position = Vector2(548, 51)
+scale = Vector2(90, 0.2)
+texture = ExtResource("2_phsw4")
+
+[node name="Area2D" type="Area2D" parent="Limite"]
+script = ExtResource("3_phsw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limite/Area2D"]
+position = Vector2(535.5, 42.5)
+shape = SubResource("RectangleShape2D_lscxv")
+
+[node name="Piso2" type="Node2D" parent="."]
+position = Vector2(713, 499)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso2"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso2"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso2/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Piso3" type="Node2D" parent="."]
+position = Vector2(1102, 447)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso3"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso3"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso3/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Piso4" type="Node2D" parent="."]
+position = Vector2(1619, 444)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso4"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso4"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso4/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Recarga2" parent="." instance=ExtResource("4_lscxv")]
+position = Vector2(2887, 245)
+scale = Vector2(0.3, 0.3)
+
+[node name="Recarga3" parent="." instance=ExtResource("4_lscxv")]
+position = Vector2(2718, 245)
+scale = Vector2(0.3, 0.3)
+
+[node name="Recarga4" parent="." instance=ExtResource("4_lscxv")]
+position = Vector2(2556, 263)
+scale = Vector2(0.3, 0.3)
+
+[node name="Limite2" type="Node2D" parent="."]
+modulate = Color(1, 0.03, 0.03, 1)
+position = Vector2(1451, 434)
+scale = Vector2(0.02, 0.25)
+
+[node name="Sprite2D" type="Sprite2D" parent="Limite2"]
+position = Vector2(548, 51)
+scale = Vector2(90, 0.2)
+texture = ExtResource("2_phsw4")
+
+[node name="Area2D" type="Area2D" parent="Limite2"]
+script = ExtResource("3_phsw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limite2/Area2D"]
+position = Vector2(535.5, 42.5)
+shape = SubResource("RectangleShape2D_lscxv")
+
+[node name="Limite3" type="Node2D" parent="."]
+modulate = Color(1, 0.03, 0.03, 1)
+position = Vector2(1450, 274)
+scale = Vector2(0.02, 0.25)
+
+[node name="Sprite2D" type="Sprite2D" parent="Limite3"]
+position = Vector2(548, 51)
+scale = Vector2(90, 0.2)
+texture = ExtResource("2_phsw4")
+
+[node name="Area2D" type="Area2D" parent="Limite3"]
+script = ExtResource("3_phsw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limite3/Area2D"]
+position = Vector2(535.5, 42.5)
+shape = SubResource("RectangleShape2D_lscxv")
+
+[node name="Piso5" type="Node2D" parent="."]
+position = Vector2(1950, 399)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso5"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso5"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso5/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Piso6" type="Node2D" parent="."]
+position = Vector2(2215, 312)
+scale = Vector2(0.2, 0.2)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso6"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso6"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso6/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Limite4" type="Node2D" parent="."]
+modulate = Color(1, 0.03, 0.03, 1)
+position = Vector2(2727, 430)
+scale = Vector2(0.07, 0.25)
+
+[node name="Sprite2D" type="Sprite2D" parent="Limite4"]
+position = Vector2(548, 51)
+scale = Vector2(90, 0.2)
+texture = ExtResource("2_phsw4")
+
+[node name="Area2D" type="Area2D" parent="Limite4"]
+script = ExtResource("3_phsw4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Limite4/Area2D"]
+position = Vector2(535.5, 42.5)
+shape = SubResource("RectangleShape2D_lscxv")
+
+[node name="Piso7" type="Node2D" parent="."]
+position = Vector2(3256, 281)
+
+[node name="Sprite2D" type="Sprite2D" parent="Piso7"]
+position = Vector2(548, 51)
+scale = Vector2(9, 0.9)
+texture = ExtResource("2_phsw4")
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Piso7"]
+mass = 1000.0
+gravity_scale = 0.0
+lock_rotation = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Piso7/RigidBody2D"]
+position = Vector2(542.5, 49.5)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="Recarga5" parent="." instance=ExtResource("4_lscxv")]
+position = Vector2(3051, 192)
+scale = Vector2(0.3, 0.3)
+
+[connection signal="body_entered" from="Limite/Area2D" to="Limite/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Limite2/Area2D" to="Limite2/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Limite3/Area2D" to="Limite3/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="Limite4/Area2D" to="Limite4/Area2D" method="_on_body_entered"]
